@@ -1,167 +1,91 @@
-Pour ton voyage en Italie mercredi, voici les **expressions italiennes les plus utiles**, avec la traduction en français et une prononciation simplifiée.
+00:02:15,840 --> 00:02:26,300 [Donatien]
+OK, les types. Et pour ce sujet, bon, peut-être t'as pas suivi, mais en fait, euh, du coup, tu sais bien qu'on est actuellement sur Postgre. On est d'accord ? 
 
-Je me concentre surtout sur les situations que tu vas rencontrer en Sicile : aéroport de Catane, location de voiture, parking à Noto, restaurants, magasins et conversations quotidiennes.
+00:02:26,320 --> 00:02:26,980 [Anouar(moi)]
+Oui, oui. Oui, oui. 
 
-## **🇮🇹 1. Les expressions indispensables**
+00:02:27,360 --> 00:02:34,700 [Donatien]
+Ouais. Et donc, du coup, on doit-- en fait, la partie, la base Postgre, en fait, n'est, euh, ne supporte pas du, euh, 
 
-| Italien          | Français                  | Prononciation   |
-| ---------------- | ------------------------- | --------------- |
-| **Buongiorno**   | Bonjour                   | Bouon-djor-no   |
-| **Buonasera**    | Bonsoir                   | Bouona-séra     |
-| **Ciao**         | Salut / Au revoir         | Tchao           |
-| **Arrivederci**  | Au revoir                 | Arrivédertchi   |
-| **Grazie**       | Merci                     | Grat-tsié       |
-| **Grazie mille** | Merci beaucoup            | Grat-tsié millé |
-| **Prego**        | Je vous en prie / De rien | Prégo           |
-| **Per favore**   | S'il vous plaît           | Pèr favoré      |
-| **Scusi**        | Excusez-moi               | Skouzi          |
-| **Sì / No**      | Oui / Non                 | Si / No         |
-| **Va bene**      | D'accord / Ça marche      | Va béné         |
-| **Non capisco**  | Je ne comprends pas       | Non kapisko     |
+00:02:35,840 --> 00:02:50,120 [Donatien]
+du T2. OK ? Euh, parce qu'on est, on a des, on a des données C4, euh, du coup, sur le, sur le, sur la base. Et, euh, l'idée, c'était de basculer sur du SQL Server, euh, justement pour, euh, 
 
-## **🗣️ 2. Pour parler avec les Italiens**
+00:02:51,880 --> 00:03:13,500 [Donatien]
+parce que la SQL Server, c'est ce qui est recommandé, euh, par notre, notre sécurité. Et l'idée, c'était de, de, de faire la bascule. Et, euh, du coup, bon, ça va, ça va avoir des impacts. Donc, il faut justement revoir un peu tous les scripts, en fait, qui sont là actuellement sur, euh, la partie, euh, la partie Postgre. Et, euh, 
 
-| Italien                                | Français                                       |
-| -------------------------------------- | ---------------------------------------------- |
-| Come sta?                              | Comment allez-vous ?                           |
-| Tutto bene?                            | Tout va bien ?                                 |
-| Molto bene, grazie.                    | Très bien, merci.                              |
-| Non parlo italiano.                    | Je ne parle pas italien.                       |
-| Parla francese?                        | Vous parlez français ?                         |
-| Parla inglese?                         | Vous parlez anglais ?                          |
-| Può ripetere, per favore?              | Vous pouvez répéter, s'il vous plaît ?         |
-| Più lentamente, per favore.            | Plus lentement, s'il vous plaît.               |
-| Sono francese.                         | Je suis français.                              |
-| Sono qui in vacanza.                   | Je suis ici en vacances.                       |
-| È la prima volta che vengo in Sicilia. | C'est la première fois que je viens en Sicile. |
+00:03:14,900 --> 00:03:18,220 [Donatien]
+du coup, ben les migrer sur la-- parce que les syntaxes sont- 
 
-## **🚗 3. Location de voiture et parking**
+00:03:18,640 --> 00:03:19,420 [Anouar(moi)]
+Oui, sont différents 
 
-Particulièrement utiles pour ton séjour à Noto.
+00:03:19,420 --> 00:03:54,300 [Donatien]
+...sont différents. Donc, il faut justement commencer. Donc, les, la livraison des serveurs, euh, va potentiellement se faire peut-être, on va dire, euh, à la fin peut-être de cette semaine. Donc, il y a un DBA qui, qui va nous être attribué, où on doit en fait définir un peu la stratégie, euh, le temps, bandwidth et tout ça. Donc, c'est, c'est quelque chose que je vais te laisser un peu, un peu suivre. Donc, je pense que t'es dans, t'es dans la boucle, hein, des, des, des différents, euh, des différents échanges. [sonnerie] Normalement, je sais pas si t'as vu les mails passés. 
 
-| Italien                           | Français                                     |
-| --------------------------------- | -------------------------------------------- |
-| Ho prenotato un'auto.             | J'ai réservé une voiture.                    |
-| Dove posso ritirare l'auto?       | Où puis-je récupérer la voiture ?            |
-| Dove posso parcheggiare?          | Où puis-je me garer ?                        |
-| Posso parcheggiare qui?           | Je peux me garer ici ?                       |
-| È gratuito?                       | C'est gratuit ?                              |
-| Quanto costa il parcheggio?       | Combien coûte le parking ?                   |
-| È una zona a traffico limitato?   | C'est une zone à circulation limitée (ZTL) ? |
-| Dov'è il distributore di benzina? | Où est la station-service ?                  |
+00:03:55,440 --> 00:03:56,380 [Anouar(moi)]
+Euh, oui, oui, oui. 
 
-## **🍕 4. Au restaurant et au café**
+00:03:57,560 --> 00:03:59,640 [Speaker 1]
+Euh, ouais, juste un instant, je Donatien
 
-| Italien                        | Français                               |
-| ------------------------------ | -------------------------------------- |
-| Un tavolo per tre, per favore. | Une table pour trois, s'il vous plaît. |
-| Il menù, per favore.           | La carte, s'il vous plaît.             |
-| Vorrei una pizza.              | Je voudrais une pizza.                 |
-| Un caffè, per favore.          | Un café, s'il vous plaît.              |
-| Una bottiglia d'acqua.         | Une bouteille d'eau.                   |
-| Acqua naturale.                | Eau plate.                             |
-| Acqua frizzante.               | Eau gazeuse.                           |
-| È molto buono!                 | C'est très bon !                       |
-| Il conto, per favore.          | L'addition, s'il vous plaît.           |
-| Posso pagare con la carta?     | Je peux payer par carte ?              |
+00:04:03,300 --> 00:04:07,180 [Anouar(moi)]
+Oui, juste de mon côté, donc je, je vais, je vais vérifier, en fait, les- 
 
-## **🛍️ 5. Dans les magasins**
+00:04:08,520 --> 00:04:08,680 [Speaker 1]Donatien
 
-| Italien                         | Français                                        |
-| ------------------------------- | ----------------------------------------------- |
-| Quanto costa?                   | Ça coûte combien ?                              |
-| Quanto viene?                   | Ça fait combien ?                               |
-| È troppo caro.                  | C'est trop cher.                                |
-| Avete questo?                   | Vous avez ça ?                                  |
-| Sto solo guardando.             | Je regarde seulement.                           |
-| Posso pagare in contanti?       | Je peux payer en espèces ?                      |
-| Mi dà un sacchetto, per favore? | Vous pouvez me donner un sac, s'il vous plaît ? |
+00:04:08,680 --> 00:04:11,360 [Anouar(moi)]
+...donc les, les, les accès, tout ça. 
 
-## **📍 6. Demander son chemin**
+00:04:12,320 --> 00:04:17,640 [Donatien]
+Donc, euh, par exemple, euh, ouais, tu vas voir qu'ici, bon, tu t'es mis dans la boucle. Euh, 
 
-| Italien             | Français                |
-| ------------------- | ----------------------- |
-| Dov'è il bagno?     | Où sont les toilettes ? |
-| Dov'è l'uscita?     | Où est la sortie ?      |
-| Dove si trova...?   | Où se trouve… ?         |
-| A destra.           | À droite.               |
-| A sinistra.         | À gauche.               |
-| Sempre dritto.      | Tout droit.             |
-| È lontano?          | C'est loin ?            |
-| Come arrivo a Noto? | Comment aller à Noto ?  |
-| Mi può aiutare?     | Vous pouvez m'aider ?   |
+00:04:19,300 --> 00:04:30,700 [Donatien]
+en fait, on doit préparer d'abord une liste de courses au DBA sur les tables qu'on a, qu'on doit migrer. Donc, euh, actuellement, on a-- je pense que tu as accès à, aux bases de données ou pas ? 
 
-## **⭐ Les 5 phrases à apprendre absolument**
+00:04:30,700 --> 00:04:42,160 [Anouar(moi)]
+Euh, oui, pour le PostgreSQL, oui. Euh, bon, juste, laisse-moi un peu de temps juste pour vérifier. Normalement, t'as, t'as une réunion à 11 heures. C'est ça ? 
 
-1
+00:04:42,200 --> 00:04:46,480 [Donatien]
+Euh, oui, oui, mais après, tu peux, tu peux vérifier en off tranquillement. Si t'as pas les accès- 
 
-**Scusi, parla francese?**
+00:04:46,740 --> 00:04:49,460 [Anouar(moi)]
+Je, je vérifie et je reviens vers toi. D'accord. 
 
-Excusez-moi, vous parlez français ?
+00:04:49,960 --> 00:04:58,820 [Donatien]
+Ouais, tu demanderas à Manel, mais l'idée, c'est de, de, de lister un peu les schémas qu'on a sur Postgre, les tables, on va dire tout ça. Euh- 
 
-2
+00:04:58,920 --> 00:04:59,220 [Anouar(moi)]
+D'accord 
 
-**Quanto costa?**
+00:04:59,220 --> 00:05:29,220 [Donatien]
+...et par, on va dire, de par ça, on va le fournir au DBA qui va nous aider à faire la migration, notamment des données sur, sur les nouvelles bases, en fait. Donc, en fait, il faut aussi qu'on définisse une stratégie, euh, de migration, euh, avec le DBA, euh, parce qu'il va faire prendre les données de la, de la Postgre pour la basculer sur la, sur la MS SQL. Donc, principalement, c'est, c'est quelque chose que je vais te demander de suivre, euh, pour qu'on puisse, euh, 
 
-Ça coûte combien ?
+00:05:30,280 --> 00:05:33,980 [Donatien]
+réussir à, à le faire, euh, correctement. OK ? 
 
-3
+00:05:34,480 --> 00:05:36,020 [Anouar(moi)]
+D'accord, ça marche. 
 
-**Posso parcheggiare qui?**
+00:05:37,540 --> 00:06:10,780 [Donatien]
+Donc, ouais, c'est, c'est, on va dire, c'est, c'est quelque chose que je voulais que tu, tu comprennes parce que, on va dire, on, on, on espère pouvoir, euh, on va dire, si les bases sont livrées, on va dire, d'ici là, euh, si on arrive à migrer les données, l'idée, c'est de, de pouvoir, euh, faire les, les déploiements sur les environnements hors prod, donc dev, int et, et préprod, euh, peut-être d'ici la fin de l'année, quoi, tu vois. Mais la prod, ça sera plus le plan pour l'année prochaine. Donc, c'est plus aussi d'étudier si justement, euh, 
 
-Je peux me garer ici ?
+00:06:11,840 --> 00:06:28,640 [Donatien]
+en changeant de script et tout, est-ce que ça a des, ça a des régressions ou pas du tout, ou ça fonctionne plutôt bien. C'est de mesurer aussi la, la performance, si avec le changement de base de données, est-ce qu'on est, euh, est-ce qu'on n'a pas de soucis particuliers, quoi. 
 
-4
+00:06:29,900 --> 00:06:31,400 [Anouar(moi)]
+D'accord, oui, je comprends, oui. 
 
-**Non capisco, può ripetere?**
+00:06:33,100 --> 00:06:48,500 [Donatien]
+Donc, euh, voilà, bon, c'est principalement ça, mais bon, euh, une fois que les bases seront livrées et tout, bon, euh, on va, on va suivre au fur et à mesure, mais bon, je voulais te briefer sur ça, euh, pour que tu saches que, bon, je, j'aurais aimé que, que tu nous aides à, à t'en occuper. 
 
-Je ne comprends pas, vous pouvez répéter ?
+00:06:49,580 --> 00:06:50,700 [Anouar(moi)]
+D'accord, ça marche. 
 
-5
+00:06:51,300 --> 00:06:51,540 [Speaker 1]
+Donatien
 
-**Grazie mille, buona giornata!**
+00:06:52,580 --> 00:07:03,980 [Donatien]
+Euh, après, par la suite, pour le côté legal, j'aurai un truc à voir avec toi pour te montrer un truc, mais ça, on pourra voir après. Euh, y a pas, y a pas d'urgence. Je te, je te contacterai après pour te, pour te montrer. 
 
-Merci beaucoup, bonne journée !
-
-**Petit conseil :** dans les commerces et avec les inconnus, utilise « Buongiorno » et « Scusi ». « Ciao » est plutôt familier.
-
-Et une bonne nouvelle : beaucoup de mots italiens ressemblent au français. Même avec quelques expressions simples, tu pourras te débrouiller assez facilement.
-
----
-
-Voici les traductions en **italien naturel et parlé**, avec la prononciation.
-
-| Français                                               | Italien 🇮🇹                                                        | Prononciation                                                    |
-| ------------------------------------------------------ | ------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Nous sommes quatre.                                    | **Siamo in quattro.**                                               | Siamo in kouattro                                                |
-| Moi, ma femme, ma fille et mon fils (un bébé).         | **Io, mia moglie, mia figlia e mio figlio, che è ancora un bebè.**  | Io, mia molié, mia filia é mio filio, ké è ankora oun bébé       |
-| Quel âge as-tu ?                                       | **Quanti anni hai?**                                                | Kouanti anni aï                                                  |
-| Quel âge avez-vous ? (poli)                            | **Quanti anni ha?**                                                 | Kouanti anni a                                                   |
-| Tu comprends ?                                         | **Capisci?**                                                        | Kapichi                                                          |
-| Vous comprenez ? (poli)                                | **Capisce?**                                                        | Kapiché                                                          |
-| Tu m'as compris ?                                      | **Hai capito?**                                                     | Aï kapito                                                        |
-| Je comprends.                                          | **Capisco.**                                                        | Kapisko                                                          |
-| Je ne comprends pas.                                   | **Non capisco.**                                                    | Non kapisko                                                      |
-| J'ai étudié l'italien il y a longtemps, il y a 17 ans. | **Ho studiato italiano tanto tempo fa, circa diciassette anni fa.** | O studiato italiano tanto tempo fa, tchirka ditchassetté anni fa |
-
-## **🗣️ Pour parler naturellement avec les Italiens**
-
-Tu peux dire :
-
-**« Siamo in quattro: io, mia moglie, mia figlia e il nostro bambino, che è ancora un bebè. »**
-
-→ Nous sommes quatre : moi, ma femme, ma fille et notre petit garçon, qui est encore un bébé.
-
-**« Ho studiato italiano diciassette anni fa, ma ho dimenticato quasi tutto! »** 😄
-
-→ J'ai étudié l'italien il y a 17 ans, mais j'ai presque tout oublié !
-
-**« Capisco un po' l'italiano, ma non lo parlo bene. »**
-
-→ Je comprends un peu l'italien, mais je ne le parle pas bien.
-
-**« Puoi parlare più lentamente? »**
-
-→ Tu peux parler plus lentement ?
-
-Petite différence à connaître : **Capisci?** signifie « Tu comprends ? », tandis que **Hai capito?** signifie « Tu as compris ? ». Les deux sont très utilisés à l'oral.
+00:07:04,600 --> 00:07:07,540 [Anouar(moi)]
+D'accord, donc je commence à regarder ça. D'accord. 
