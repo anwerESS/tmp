@@ -27,17 +27,15 @@ That's it for me
 
 ---
 
+Yeah, it was great, thanks. I really enjoyed it.
+
+but holidays always go by too quickly!
+
+Maybe we can have a quick call to discuss this topic when you're available.
+
+We already have a Jira ticket for this.
+
 ---
-
-
-Bonjour Nicolas,
-
-Pour faire suite à mon message sur Teams, pourrais-tu me transmettre les éléments de connexion aux serveurs Jira Core ainsi que les informations concernant les accès nécessaires pour commencer à avancer sur le sujet ?
-
-Merci d’avance pour ton aide.
-
-Bonne journée,
-Anouar
 
 ---
 
