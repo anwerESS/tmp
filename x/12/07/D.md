@@ -29,7 +29,7 @@ That's it for me
 
 Yeah, it was great, thanks. I really enjoyed it.
 
-but holidays always go by too quickly!
+but holidays always go by too quickly! So yeah, overall, it went pretty well.
 
 Maybe we can have a quick call to discuss this topic when you're available.
 
