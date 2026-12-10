@@ -1,172 +1,93 @@
-Oui. Cette réunion avec CA-GIP et éventuellement le DBA est une bonne occasion de présenter ton inventaire PostgreSQL et de clarifier les prochaines étapes de la migration.
+Correction : « Tu as compris son premier message ? Et c'est quoi le S2C2 ? »
 
-Comme tu as déjà préparé la liste de courses, tu peux poser des questions concrètes. Je te propose des formulations simples et naturelles, faciles à utiliser à l'oral.
+Oui, avec les captures du fichier Excel, son premier message est beaucoup plus clair.
 
-### 1\. Livraison de l'infrastructure SQL Server
+### 1\. Qu'est-ce qu'Ahmed te demande exactement ?
 
-Ces questions sont plutôt destinées à CA-GIP.
+Ahmed prépare une réunion de suivi des vulnérabilités pour le lundi 14 décembre 2026 au matin.
 
-* Est-ce qu'on a une visibilité sur la date de livraison des nouvelles bases ?
+Il te demande de mettre à jour le fichier Excel Vuln Follow-up File.xlsx avant ce soir, notamment la ligne 91, qui concerne ton chantier Jira Core.
 
-* Est-ce que tous les environnements seront livrés en même temps ou on va commencer par DEV ?
+Voici les informations présentes dans le fichier :
 
-* Quelle version de SQL Server est prévue ?
+| Champ                    | Valeur                             |
+| ------------------------ | ---------------------------------- |
+| Application              | EQUITY - JIRA BUSINESS             |
+| Priorité                 | P3                                 |
+| Middleware               | Atlassian Jira                     |
+| Nombre de vulnérabilités | 3                                  |
+| KEV                      | Y (Yes)                            |
+| Due Date                 | 14/12/2026                         |
+| Action Plan              | Upgrade Jira Core 8.20.7 to 9.12.4 |
+| Status                   | On going                           |
+| Comments                 | Vide                               |
 
-* Est-ce qu'on aura directement accès aux nouvelles bases ou il faudra faire des demandes d'accès ?
+Il souhaite savoir si la date initialement prévue pour la mise à niveau de Jira Core est toujours réalisable.
 
-* Est-ce que les demandes d'ouverture de flux ont déjà été faites ?
+Il ne te demande donc pas de terminer la migration aujourd'hui, mais de mettre à jour le suivi et de fournir une nouvelle date cible de correction des vulnérabilités.
 
-### 2\. Stratégie de migration
+### 2\. C'est quoi le S2C2 ?
 
-Ces questions sont plutôt destinées au DBA.
+J'ai retrouvé la définition dans une offre d'emploi officielle de Crédit Agricole CIB pour un référent sécurité IT.
 
-* Est-ce qu'on a déjà une idée de la stratégie de migration qu'on va mettre en place ?
+Le S2C2 est le « comité faîtier mensuel de suivi de la sécurité ISR ». Référent sécurité IT H/F
 
-* Est-ce qu'il y a un outil de migration recommandé par CA-GIP ?
+C'est donc un comité interne de suivi de la cybersécurité qui sert notamment à :
 
-* Est-ce que la création des schémas et des tables sera prise en charge par le DBA ou par l'équipe applicative ?
+* Suivre les vulnérabilités des applications.
 
-* De notre côté, est-ce qu'on doit fournir les scripts DDL déjà convertis en SQL Server ?
+* Vérifier l'avancement des corrections.
 
-* Est-ce qu'on prévoit de faire une première migration de test sur DEV ?
+* Suivre les dates cibles de remédiation.
 
-### 3\. Conversion des scripts SQL
+* Identifier les blocages et les retards.
 
-C'est un point important pour savoir sur quoi tu peux avancer dès maintenant.
+* Coordonner les actions entre les différentes équipes IT.
 
-* Est-ce qu'on peut déjà commencer à convertir les scripts PostgreSQL ou il vaut mieux attendre la livraison des nouvelles bases ?
+Je n'ai toutefois pas trouvé la signification exacte de chaque lettre du sigle S2C2.
 
-* Est-ce qu'il y a des standards ou des recommandations à respecter pour la conversion des scripts ?
+### 3\. C'est quoi KEV ?
 
-* Est-ce que le DBA va aussi nous accompagner sur la conversion ou uniquement sur la migration des données ?
+KEV = Known Exploited Vulnerabilities.
 
-### 4\. Liste de courses et inventaire
+Ce sont des vulnérabilités de sécurité dont l'exploitation réelle par des attaquants est connue. La CISA maintient un catalogue de ces vulnérabilités. GovDelivery
 
-Tu peux profiter de la réunion pour présenter ton travail.
+Dans ton tableau, `KEV = Y` indique que le périmètre concerné est associé à au moins une vulnérabilité de ce type.
 
-> De mon côté, j'ai déjà fait l'inventaire de la base PostgreSQL DEV et, à partir de ça, j'ai préparé une première version de la liste de courses pour le DBA.
+Cela explique pourquoi Ahmed insiste pour avoir une date cible.
 
-Ensuite, tu peux poser ces questions :
+### 4\. Comment remplir le fichier Excel ?
 
-* Est-ce que vous avez un format spécifique pour la liste de courses ?
+Compte tenu de votre échange, je te conseille de renseigner la ligne 91 comme suit :
 
-* Pour l'instant, je me suis basé sur DEV. Est-ce qu'il faut également préparer un inventaire pour chaque environnement ?
+| Cellule | Champ             | Valeur proposée             |
+| ------- | ----------------- | --------------------------- |
+| N91     | Due Date          | 15/01/2027                  |
+| O91     | Action Plan       | Conserver le contenu actuel |
+| P91     | Remediation Costs | Laisser inchangé            |
+| Q91     | Status            | On going                    |
+| R91     | Comments          | Commentaire ci-dessous      |
 
-* Est-ce que vous avez besoin du détail des colonnes, des contraintes et des index, ou principalement de la liste des schémas et des tables ?
+Pour la colonne Comments, tu peux mettre :
 
-* Est-ce qu'il y a d'autres informations dont vous avez besoin pour préparer la migration ?
+Currently blocked by server access. Waiting for privileged account creation. Target date subject to access availability.
 
-### 5\. Questions techniques spécifiques à SQUID AI
+Traduction : Actuellement bloqué par le problème d'accès au serveur. En attente de la création du compte privilégié. Date cible sous réserve de l'obtention des accès.
 
-D'après ton premier inventaire, certains points méritent d'être abordés assez tôt.
+### 5\. Pourquoi ce commentaire est important ?
 
-| Sujet                    | Question à poser oralement                                                                                     |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Collation                | Est-ce qu'on connaît déjà la collation qui sera utilisée sur SQL Server ?                                      |
-| Stockage vectoriel       | Est-ce que la version de SQL Server prévue supporte le stockage et la recherche vectorielle dont on a besoin ? |
-| Full-text search         | Est-ce que la recherche full-text sera disponible sur les nouvelles bases ?                                    |
-| Organisation des schémas | Est-ce qu'on peut garder la même organisation des schémas que sur PostgreSQL ?                                 |
-| Sécurité                 | Est-ce qu'il y a des contraintes particulières liées à la classification C4 des données ?                      |
-| Authentification         | Quel mode d'authentification est prévu pour les connexions applicatives ?                                      |
-| Permissions              | Quels seront les droits dont on disposera sur les environnements hors production ?                             |
-| Performances             | Est-ce qu'il y a des recommandations particulières concernant les tests de performance après la migration ?    |
+Il permet de formaliser le blocage dans le fichier officiel de suivi.
 
-### 6\. Répartition des responsabilités
+Ainsi, lors du comité S2C2, les responsables pourront comprendre que :
 
-Il est également important de comprendre qui va prendre en charge chaque partie du chantier.
+* Le chantier est en cours.
 
-CA-GIP
+* Le blocage actuel concerne les accès au serveur.
 
-Infrastructure
+* La nouvelle date cible est le 15 janvier 2027.
 
-Livraison des bases
+* Cette date reste conditionnelle.
 
-Accès et réseau
+Attention : la version cible Jira 9.12.4 figure déjà dans le fichier, mais il faudra également vérifier qu'elle corrige effectivement les trois vulnérabilités identifiées avant de clôturer le sujet.
 
-Configuration cible
-
-DBA
-
-Bases de données
-
-Stratégie de migration
-
-Transfert des données
-
-Contrôles d'intégrité
-
-Ton équipe
-
-Partie applicative
-
-Inventaire
-
-Analyse d'impact
-
-Adaptation du code
-
-Tests fonctionnels
-
-Répartition indicative des responsabilités, à confirmer pendant la réunion.
-
-Tu peux simplement demander :
-
-> Juste pour clarifier la répartition des tâches, qu'est-ce qui sera pris en charge par le DBA et qu'est-ce qu'on doit préparer de notre côté ?
-
-### 7\. Les 7 questions que je te conseille de garder pour cet après-midi
-
-Tu n'as pas besoin de poser toutes les questions précédentes. Certaines seront probablement abordées naturellement pendant la réunion.
-
-Si je devais sélectionner les plus importantes pour ton travail actuel, je garderais celles-ci :
-
-1.
-
-Est-ce qu'on a une visibilité sur la date de livraison des nouvelles bases ?
-
-2.
-
-Quelle version de SQL Server est prévue ?
-
-3.
-
-Est-ce qu'on a déjà une idée de la stratégie de migration ?
-
-4.
-
-Est-ce que vous avez un format spécifique pour la liste de courses ?
-
-5.
-
-Est-ce qu'on doit fournir les scripts DDL déjà convertis en SQL Server ?
-
-6.
-
-Est-ce qu'on peut commencer à adapter les scripts en attendant la livraison de l'infrastructure ?
-
-7.
-
-Est-ce que la recherche vectorielle et la recherche full-text seront disponibles sur la nouvelle infrastructure ?
-
-### 8\. Comment intervenir naturellement pendant la réunion ?
-
-Pour prendre la parole :
-
-« J'ai juste une petite question concernant la partie migration. »
-
-« De mon côté, j'aurais besoin de clarifier un point. »
-
-« J'en profite pour poser une question concernant les scripts SQL. »
-
-Pour présenter ton travail :
-
-« J'ai déjà préparé un premier inventaire de la base DEV, avec les schémas, les tables, les volumes et les types de données. À partir de ça, j'ai préparé une première version de la liste de courses. Je peux vous la partager si besoin. »
-
-Pour confirmer ce que tu as compris :
-
-« D'accord, donc si je comprends bien, de notre côté, on doit préparer les scripts et le DBA va s'occuper de la migration des données, c'est bien ça ? »
-
-Pour conclure :
-
-« OK, c'est clair. Ça me permet de savoir sur quoi je peux avancer de mon côté. »
-
-Mon conseil : essaie surtout de sortir de cette réunion avec une vision claire de ce que tu dois produire, ce que le DBA va prendre en charge et ce que tu peux commencer avant la livraison de l'infrastructure. C'est le plus important à ton stade actuel.
+Je te recommande surtout de ne pas modifier uniquement la date : ajoute également le commentaire pour garder une trace officielle du blocage.
