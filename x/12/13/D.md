@@ -47,29 +47,3 @@ That's all from my side.
 Maybe we can have a quick call to discuss this topic when you're available.
 
 We already have a Jira ticket for this.
-
----
-
----
-
-Bonjour Nicolas, bonjour Laure,
-
-Je reviens vers vous concernant l'upgrade de Jira Core.
-
-Suite à mon échange avec Nicolas la semaine dernière, nous avons identifié qu'un compte privilégié de type SO sur le PASS Portal était nécessaire pour accéder au serveur en RDP.
-
-De mon côté, je ne dispose pas encore de ce compte.
-
-J'ai contacté l'équipe ITS-MAS-TOOLS le 9 décembre afin de connaître la procédure pour obtenir cet accès, mais je n'ai pas encore eu de retour à ce jour.
-
-En l'absence de cet accès, je n'ai pas encore pu démarrer les vérifications techniques sur le serveur ni les travaux d'upgrade sur l'environnement UAT.
-
-Compte tenu des échéances prévues, ce blocage risque d'avoir un impact sur le planning.
-
-Auriez-vous un autre contact ou une piste pour nous aider à débloquer la situation ?
-
-Merci d'avance pour votre aide.
-
-Bonne journée,
-Anouar
-
