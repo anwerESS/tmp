@@ -1,0 +1,18 @@
+# SquidAPIGateway - Python >= 3.13.13
+--index-url https://registry.saas.cagip.group.gca/artifactory/api/pypi/pypi-remote/simple/
+
+aiofiles>=24.1.0
+./whl_files/cocoon_database_manager-4.2.2-py3-none-any.whl
+./whl_files/cocoon_shared_components-3.0.3-py3-none-any.whl
+pydantic>=2.11.5
+pydantic-settings>=2.8.1
+pymongo[encryption]>=4.5.0
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.20
+pandas>=2.3.1
+boto3>=1.35.81
+pypdf2>=3.0.1
+PyJWT>=2.10.0
+neo4j>=5.0.0
+requests>=2.31.0
