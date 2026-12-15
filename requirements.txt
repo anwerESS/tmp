@@ -16,3 +16,31 @@ pypdf2>=3.0.1
 PyJWT>=2.10.0
 neo4j>=5.0.0
 requests>=2.31.0
+
+
+
+Write-Host "`n=== MODELE DU PC ===" -ForegroundColor Cyan
+
+Get-CimInstance Win32_ComputerSystem |
+Select-Object Manufacturer, Model
+
+Write-Host "`n=== GPS / WWAN / LPWAN / LTE ===" -ForegroundColor Cyan
+
+Get-PnpDevice -PresentOnly |
+Where-Object {
+    $_.FriendlyName -match 'GPS|GNSS|WWAN|LPWAN|LTE|Qualcomm|9205|CAT16|Mobile Broadband|Cellular|Fibocom|Quectel|Sierra|Location'
+} |
+Format-Table Status, Class, FriendlyName -AutoSize
+
+Write-Host "`n=== CARTES RESEAU PHYSIQUES ===" -ForegroundColor Cyan
+
+Get-NetAdapter -Physical |
+Format-Table Name, InterfaceDescription, Status -AutoSize
+
+Write-Host "`n=== CAPTEURS ET MODEMS ===" -ForegroundColor Cyan
+
+Get-PnpDevice -PresentOnly |
+Where-Object {
+    $_.Class -in @('Sensor', 'Modem', 'Ports')
+} |
+Format-Table Status, Class, FriendlyName -AutoSize
