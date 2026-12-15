@@ -159,3 +159,92 @@ Cela pourrait fonctionner, même si certains exécutables de l'environnement cop
 **À ta place, je chercherais surtout à reproduire exactement l'environnement de ta collègue, avec Python 3.13.13 et `uv`.**
 
 Attention également, l'erreur précédente indiquait un chemin introuvable. Elle ne démontre pas encore un problème de droits administrateur.
+
+
+---
+
+---
+
+---
+
+
+Oui, tu peux télécharger et installer directement **Python 3.13.13 depuis le site officiel**, exactement la même version que ta collègue.
+
+### 1. Télécharger Python
+
+- [Page officielle Python 3.13.13](https://www.python.org/downloads/release/python-31313/)
+- [Téléchargement direct Windows 64 bits (.exe)](https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe)
+
+Il s'agit de l'installeur officiel Windows de 27,8 Mo. [Python.org](https://www.python.org/downloads/release/python-31313/?utm_source=chatgpt.com)
+
+### 2. Installation graphique personnalisée
+
+Lance l'exécutable puis :
+
+1. Clique sur **Customize installation**.
+2. Laisse `pip` coché.
+3. Clique sur **Next**.
+4. Décoche `Install for all users`.
+5. Dans **Customize install location**, indique :
+
+```text
+C:\Users\ut488m\My_IT_Applications\Python13.13
+```
+
+6. Clique sur **Install**.
+
+### 3. Ou directement depuis PowerShell
+
+Si cette installation est autorisée sur ton poste professionnel, tu peux automatiser le téléchargement et l'installation avec ce script :
+
+```powershell
+$url = "https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe"
+
+$installer = "$env:TEMP\python-3.13.13-amd64.exe"
+
+$destination = "$env:USERPROFILE\My_IT_Applications\Python13.13"
+
+Invoke-WebRequest -Uri $url -OutFile $installer -ErrorAction Stop
+
+$hash = (Get-FileHash $installer -Algorithm SHA256).Hash
+
+if ($hash -ne "3c9c81d80f91c002ced86d645422d81432c68c7d9b6b0e974768ca2e449a4d00") {
+    throw "Le fichier téléchargé est invalide."
+}
+
+Start-Process -FilePath $installer `
+    -ArgumentList "/passive InstallAllUsers=0 TargetDir=`"$destination`" Include_pip=1 Include_launcher=0 PrependPath=0" `
+    -Wait
+```
+
+Le script vérifie également l'intégrité du fichier avec son empreinte officielle SHA256. Les options d'installation personnalisée sont supportées par Python. [Python.org](https://www.python.org/downloads/release/python-31313/?utm_source=chatgpt.com)
+
+### 4. Vérifier l'installation
+
+```powershell
+& "$env:USERPROFILE\My_IT_Applications\Python13.13\python.exe" --version
+```
+
+Résultat attendu :
+
+```text
+Python 3.13.13
+```
+
+### 5. Retester ton environnement virtuel
+
+Depuis le dossier `SquidAPIGateway` :
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+
+python --version
+
+python -c "import sys; print(sys.executable)"
+
+python -c "import uvicorn; print(uvicorn.__version__)"
+```
+
+**Bonne nouvelle :** tu as déjà modifié le `home` de ton fichier `pyvenv.cfg` avec le bon chemin cible. Une fois Python installé à cet emplacement, tu pourras tester directement l'environnement récupéré de ta collègue.
+
+Tu peux conserver ton Python 3.14 actuel en parallèle. Inutile de le désinstaller.
