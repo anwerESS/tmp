@@ -598,3 +598,20 @@ Ce qu'il te reste principalement à découvrir, ce sont les outils internes de l
 3. Contacter Antoine pour lancer la migration JFrog en parallèle.
 
 Tu pourras ainsi avancer sur les deux chantiers sans attendre que l'un soit terminé pour commencer l'autre.
+
+---
+
+Titre : [MDB CORE] Migration from Nexus to JFrog Artifactory
+
+Description :
+
+As Nexus will be decommissioned soon, we need to migrate MDB CORE WAR and ZIP files to JFrog Artifactory.
+
+Next steps :
+
+- Review the current deployment process.
+- Contact the JFrog team to create and configure the repository.
+- Coordinate with the WAS RUN team to update the existing MasterDeploy jobs.
+- Test and validate the deployment.
+
+In the meantime, a temporary solution for uploading files through MasterDeploy is being discussed.
