@@ -1,51 +1,41 @@
-Tu as ce timeout parce que lorsque tu exécutes :
+Oui, je te recommande de passer par un mail en anglais pour plusieurs raisons.
 
-pip install uv
+- Officialiser la demande et assurer sa traçabilité.
+- Donner de la visibilité à Donatien et à Claude sur ton avancement.
+- Mettre les différentes équipes dans la boucle.
+- Garder une cohérence avec le précédent mail de Donatien, rédigé en anglais.
 
-pip essaie de télécharger uv directement depuis le dépôt public pypi.org, dont l'accès direct semble bloqué sur ton poste CA-CIB.
+Je te conseille de reprendre le fil du mail de Donatien en ajoutant Antoine et l'équipe concernée.
 
-On le voit dans les logs :
+À — Antoine POLFLIET + équipe JFrog (CAGIP)
+Cc — Donatien, Sahar, Claude, WAS RUN
 
-Connection to pypi.org timed out. (connect timeout=15)
+Subject — [MDB CORE] Migration from Nexus to JFrog Artifactory – Repository setup
 
-Le problème est que pip ne récupère pas automatiquement la configuration [tool.uv] de ton fichier pyproject.toml.
+Hi Antoine,
 
-1. Installer uv depuis Artifactory CAGIP
+I'm Anouar, Technical Lead for the LEGAL IT scope. I'm taking over the Nexus to JFrog Artifactory migration for the MDB CORE application.
 
-Essaie directement cette commande, sans proxy explicite :
+We are currently facing an issue when uploading WAR files to Nexus. The upload seems to be successful, but the files are not visible in MasterDeploy.
 
-python -m pip install uv --index-url https://registry.saas.cagip.group.gca/artifactory/api/pypi/pypi-remote/simple/ --retries 0 -vvv
+Following our discussion with the WAS team, and given the upcoming decommissioning of Nexus, we would like to set up a JFrog repository for MDB CORE and integrate it with our existing MasterDeploy jobs.
 
-2. Si ça fonctionne, configurer pip pour cet environnement
+Could you please guide us through the process to create and configure the repository and let us know what information you need from our side?
 
-python -m pip config --site set global.index-url https://registry.saas.cagip.group.gca/artifactory/api/pypi/pypi-remote/simple/
+We can also arrange a short meeting if needed to discuss the next steps.
 
-Vérifie ensuite :
+Thanks in advance for your help.
 
-python -m pip config list
-
-Désormais, dans cet environnement virtuel, tu pourras utiliser directement :
-
-python -m pip install uv
-
-3. Installer les dépendances du projet
-
-Une fois uv installé :
-
-uv --version
-uv sync
-
-uv utilisera la configuration de ton pyproject.toml, notamment le dépôt Artifactory et les deux fichiers .whl locaux.
-
-4. Pour comprendre la différence
-
-Commande	Configuration utilisée
-
-pip install uv	Configuration pip, PyPI par défaut
-pip install -r requirements.txt	Configuration pip et options du fichier requirements
-uv sync	Configuration uv du projet et uv.lock s'il existe
+Best regards,
+Anouar CHELAYFA
 
 
-Ton environnement virtuel est bien activé, comme l'indique (.venv) sur ta capture. Le blocage actuel concerne l'accès réseau au dépôt.
+---
 
-Commence par tester la commande de l'étape 1. Il reste à confirmer que ton poste dispose bien des accès au dépôt Artifactory CAGIP.
+Mon conseil : ajoute également le lien vers la Jira que tu as créée, juste avant les remerciements.
+
+> For tracking purposes, here is the related Jira ticket: [JIRA LINK]
+
+
+
+Cela montre que tu as déjà pris en charge le sujet et mis en place son suivi.
