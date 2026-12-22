@@ -1,5 +1,14 @@
--r requirements.txt
-pytest==7.4.0
-pytest-asyncio==0.21.0
-pytest-cov==4.1.0
-pytest-mock==3.10.0
+De mon côté, j’ai terminé le développement du script pour la partie Pre-Discovery & Email Filtering.
+
+J’ai fait pas mal de tests, avec différents formats et aussi sur un gros volume. Je suis allé jusqu’à 1 000 mails et ça s’est bien passé. J’ai documenté tout ça dans la Jira.
+
+Après, j’ai quelques idées d’optimisation à voir avec Donatien à son retour, notamment sur les retries, le chunking et la gestion des doublons.
+
+Concernant la migration de Nexus vers JFrog, j’ai envoyé un mail à l’équipe JFrog pour avancer sur la création du repository et son intégration avec MasterDeploy. J’attends leur retour.
+
+Et aujourd’hui, je vais poursuivre les travaux sur la migration de PostgreSQL vers SQL Server. Je vais analyser les différents repos de SQUID AI pour identifier les composants impactés et les adaptations à prévoir côté applicatif.
+
+
+En gros, j’ai de quoi m’occuper jusqu’à la fin de l’année, entre les différents sujets Legal et IGE
+
+Voilà, c’est tout pour moi.
