@@ -118,3 +118,18 @@ Cordialement,
 Anouar CHELAYFA
 
 Je te conseille de valider la liste des approvers avec Claude avant de la soumettre.
+
+
+---
+
+Bonjour,
+
+Je me permets de revenir vers vous concernant ma demande du 9 décembre relative à la création d'un compte privilégié SO.
+
+Auriez-vous un retour sur la procédure à suivre pour obtenir cet accès ?
+
+J'en ai besoin pour me connecter aux serveurs UAT dans le cadre du projet Jira Core.
+
+Merci d'avance pour votre aide.
+
+Cordialement,
