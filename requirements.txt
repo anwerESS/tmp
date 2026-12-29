@@ -23,3 +23,98 @@ Tu peux également lui envoyer la capture Nexus de la version 0.98, pour qu'il p
 
 Merci Antoine, je vais faire la demande METIS. Tu peux juste me confirmer que c’est bien le bon formulaire ? (voir capture)
 Et petite question concernant les habilitations, si le compte SRV_MDEP1PRD est en lecture seule pour les déploiements, est-ce qu’il faudra prévoir un autre compte de service avec des droits en écriture pour la publication des artefacts WAR et ZIP sur Artifactory ?
+
+---
+
+J'ai vérifié tes six captures. C'est bien le formulaire confirmé par Antoine. En revanche, il y a deux points à clarifier avec lui avant de soumettre la demande.
+
+1. Les champs du formulaire METIS
+
+Champ	Valeur à renseigner
+
+Demandé pour	Anouar CHELAYFA ✅
+Entreprise	CA Corporate and Investment Bank ✅
+Manager	Claude WITWICKI ✅
+Téléphone	Facultatif
+Liste de groupe	Laisser décochée
+Liste de surveillance	Donatien et Sahar (facultatif)
+Date souhaitée	30/12/2026
+Cluster	CIB (CACIB) — à confirmer
+Environnement	Production — à confirmer
+Application concernée	DEVOPS_ARTIFACTORY ✅
+Groupe support	Laisser le remplissage automatique si proposé
+Priorité	Mineur
+Type de demande	Demande ✅
+
+
+Pourquoi ces choix ?
+
+- Cluster — Antoine indique « Grandes Clientèles », mais cette valeur n'apparaît pas dans ta liste. CIB (CACIB) semble être le choix correspondant.
+- Environnement — Le repository sera utilisé pour plusieurs environnements. Il faut vérifier si la demande doit cibler la plateforme Artifactory de production.
+- Application concernée — On voit clairement DEVOPS_ARTIFACTORY dans ta quatrième capture.
+- Priorité — Mineur me semble adapté puisque la solution temporaire fonctionne et qu'il n'y a pas de blocage immédiat.
+
+2. Concernant les approvers
+
+Je ne vois aucun champ spécifique « Approver » dans tes captures. Il faudra donc probablement communiquer les UT directement dans la description de la demande, comme Antoine l'a indiqué.
+
+3. Message Teams à envoyer maintenant à Antoine
+
+> Merci Antoine, c'est clair !
+
+Je suis en train de remplir le formulaire METIS. Je ne retrouve pas « Grandes Clientèles » dans la liste des clusters. Je suppose que ça correspond à « CIB (CACIB) » ?
+
+Pour l'environnement, je sélectionne Production et pour l'application DEVOPS_ARTIFACTORY ?
+
+Et concernant les approvers, je renseigne directement leurs UT dans la description de la demande ?
+
+
+
+Tu peux lui joindre les captures des listes Cluster et Environnement.
+
+4. Description METIS mise à jour
+
+En attendant sa réponse, tu peux déjà préparer le contenu.
+
+Résumé
+
+[MDB CORE] Création d'un repository Maven JFrog Artifactory – Migration Nexus
+
+Description
+
+Bonjour,
+
+Dans le cadre du décommissionnement prochain de Nexus,
+nous souhaitons créer un repository Maven sur JFrog
+Artifactory pour l'application MDB CORE (LEGAL IT).
+
+Ce repository permettra de stocker les livrables
+applicatifs et sera utilisé par MasterDeploy pour
+les déploiements sur les différents environnements.
+
+Informations techniques :
+- Application : MDB CORE
+- Périmètre : LEGAL IT
+- Repository Nexus actuel : MDB
+- Type de repository : Maven
+- Group ID : com.cacib
+- Artifact ID : mdbcore
+- Types d'artefacts : WAR et ZIP
+
+Liste des approvers pour la gestion des habilitations
+via My Access Management :
+- Anouar CHELAYFA : UT488M
+- Donatien KOUAKEY : [UT à compléter]
+
+Le compte de service MasterDeploy SRV_MDEP1PRD
+fera l'objet d'une demande d'habilitation en lecture
+seule via My Access Management après la création
+du repository.
+
+Merci de nous communiquer l'URL du repository
+une fois créé.
+
+Cordialement,
+Anouar CHELAYFA
+
+Je te conseille de valider la liste des approvers avec Claude avant de la soumettre.
