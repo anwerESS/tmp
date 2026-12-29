@@ -1,46 +1,19 @@
-# SquidAPIGateway - Python >= 3.13.13
---index-url https://registry.saas.cagip.group.gca/artifactory/api/pypi/pypi-remote/simple/
+Attention, Antoine mentionne un repository qui contient mdbgtw, ce qui pourrait correspondre à MDB Gateway, alors que ton sujet concerne MDB CORE. Il faut donc vérifier avant de lui confirmer.
 
-aiofiles>=24.1.0
-./whl_files/cocoon_database_manager-4.2.2-py3-none-any.whl
-./whl_files/cocoon_shared_components-3.0.3-py3-none-any.whl
-pydantic>=2.11.5
-pydantic-settings>=2.8.1
-pymongo[encryption]>=4.5.0
-fastapi>=0.104.0
-uvicorn[standard]>=0.24.0
-python-multipart>=0.0.20
-pandas>=2.3.1
-boto3>=1.35.81
-pypdf2>=3.0.1
-PyJWT>=2.10.0
-neo4j>=5.0.0
-requests>=2.31.0
+Tu peux lui répondre sur Teams :
+
+> Pas de souci, merci pour ton retour !
+
+Voici le lien du job MasterDeploy mis en place récemment par l'équipe WAS pour l'upload vers Nexus :
+
+[Coller l'URL de ton navigateur]
+
+Pour le repo Artifactory, je ne suis pas sûr. Celui que tu mentionnes me semble plutôt correspondre à MDB Gateway. De notre côté, il s'agit de MDB CORE.
+
+Actuellement, sur Nexus, on utilise le repository MDB, avec les coordonnées Maven com.cacib:mdbcore.
+
+Est-ce que le repo que tu as trouvé est commun aux deux applications ?
 
 
 
-Write-Host "`n=== MODELE DU PC ===" -ForegroundColor Cyan
-
-Get-CimInstance Win32_ComputerSystem |
-Select-Object Manufacturer, Model
-
-Write-Host "`n=== GPS / WWAN / LPWAN / LTE ===" -ForegroundColor Cyan
-
-Get-PnpDevice -PresentOnly |
-Where-Object {
-    $_.FriendlyName -match 'GPS|GNSS|WWAN|LPWAN|LTE|Qualcomm|9205|CAT16|Mobile Broadband|Cellular|Fibocom|Quectel|Sierra|Location'
-} |
-Format-Table Status, Class, FriendlyName -AutoSize
-
-Write-Host "`n=== CARTES RESEAU PHYSIQUES ===" -ForegroundColor Cyan
-
-Get-NetAdapter -Physical |
-Format-Table Name, InterfaceDescription, Status -AutoSize
-
-Write-Host "`n=== CAPTEURS ET MODEMS ===" -ForegroundColor Cyan
-
-Get-PnpDevice -PresentOnly |
-Where-Object {
-    $_.Class -in @('Sensor', 'Modem', 'Ports')
-} |
-Format-Table Status, Class, FriendlyName -AutoSize
+Tu peux également lui envoyer la capture Nexus de la version 0.98, pour qu'il puisse identifier plus facilement le repository correspondant.
