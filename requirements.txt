@@ -17,3 +17,9 @@ Est-ce que le repo que tu as trouvé est commun aux deux applications ?
 
 
 Tu peux également lui envoyer la capture Nexus de la version 0.98, pour qu'il puisse identifier plus facilement le repository correspondant.
+
+
+---
+
+Merci Antoine, je vais faire la demande METIS. Tu peux juste me confirmer que c’est bien le bon formulaire ? (voir capture)
+Et petite question concernant les habilitations, si le compte SRV_MDEP1PRD est en lecture seule pour les déploiements, est-ce qu’il faudra prévoir un autre compte de service avec des droits en écriture pour la publication des artefacts WAR et ZIP sur Artifactory ?
