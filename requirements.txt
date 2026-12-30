@@ -1,103 +1,95 @@
-Maintenant que tu as ajouté `SQUID_OWNER`, fais les vérifications suivantes.
+Update concernant la migration PostgreSQL vers SQL Server.
 
-## 1. Vérifier la connexion et les bases accessibles
+Je viens de vérifier manuellement les accès et les permissions
+sur la nouvelle base SQL Server DEV via SSMS.
 
-Fais un clic droit sur la connexion `SQUID_OWNER` → **Nouvelle requête**, puis exécute avec **F5** :
+Voici les résultats des vérifications :
 
-```sql
-SELECT
-    ORIGINAL_LOGIN() AS LoginName,
-    DB_NAME() AS CurrentDatabase,
-    USER_NAME() AS DatabaseUser;
+- Database : IS_SQUID_DEV
+- SQL Server 2022 (16.x), d'après la version observée
+- Login : SQUID_OWNER
+- Database User : SQUID_OWNER
 
-SELECT
-    name,
-    HAS_DBACCESS(name) AS HasAccess
-FROM sys.databases;
-```
+Permissions vérifiées avec IS_ROLEMEMBER et HAS_PERMS_BY_NAME :
 
-Sélectionne ensuite la base applicative SQUID DEV dans la liste déroulante en haut à gauche, à la place de `master`.
+- IsDbOwner = 1
+- CanCreateTable = 1
+- CanCreateSchema = 1
+- CanCreateView = 1
+- CanCreateProcedure = 1
+- CanCreateFunction = 1
+- CanAlterDbo = 1
 
-## 2. Vérifier les droits de création
+J'ai également vérifié le contenu de la base via sys.schemas
+et INFORMATION_SCHEMA.TABLES.
 
-Exécute cette requête :
+Résultats :
+- Aucun schéma applicatif existant.
+- Uniquement les schémas par défaut de SQL Server.
+- Aucune table applicative existante.
 
-```sql
-SELECT
-    DB_NAME() AS DatabaseName,
-    ORIGINAL_LOGIN() AS LoginName,
-    USER_NAME() AS DatabaseUser,
+La base IS_SQUID_DEV est donc déjà provisionnée.
+Il n'est pas nécessaire de créer une nouvelle base.
 
-    IS_ROLEMEMBER('db_owner') AS IsDbOwner,
+Pour rappel, suite aux derniers échanges avec Donatien
+et CA-GIP :
 
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE TABLE')
-        AS CanCreateTable,
+- Bronze, Silver et Gold doivent être migrés vers SQL Server.
+- Diamond reste temporairement sur PostgreSQL.
+- Une montée de version vers SQL Server 2025 est envisagée
+  mais reste à confirmer.
+- Les scripts doivent être compatibles avec SQL Server 2022.
+- Les premiers tests seront réalisés avec des données fictives.
 
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE SCHEMA')
-        AS CanCreateSchema,
+Maintenant, je souhaite préparer la phase de déploiement
+et de validation des scripts précédemment convertis.
 
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE VIEW')
-        AS CanCreateView,
+Merci de :
 
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE PROCEDURE')
-        AS CanCreateProcedure,
+1. Mettre à jour la documentation de suivi existante
+   avec ces nouvelles informations.
 
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE FUNCTION')
-        AS CanCreateFunction,
+2. Revoir les scripts SQL Server déjà générés et vérifier
+   leur compatibilité avec SQL Server 2022.
 
-    HAS_PERMS_BY_NAME('dbo', 'SCHEMA', 'ALTER')
-        AS CanAlterDbo;
-```
+3. Vérifier que les scripts ne créent pas une nouvelle
+   base de données et ciblent bien IS_SQUID_DEV pour
+   les tests DEV, sans codifier ce nom en dur dans
+   les scripts réutilisables des autres environnements.
 
-### Résultat attendu
+4. Vérifier l'ordre d'exécution des scripts en tenant
+   compte des dépendances entre les objets.
 
-| Colonne | Résultat souhaité |
-|---|---|
-| LoginName | SQUID_OWNER |
-| DatabaseName | Ta base SQUID DEV |
-| IsDbOwner | 1 (facultatif) |
-| CanCreateTable | 1 ✅ |
-| CanCreateSchema | 1 ✅ |
-| CanCreateView | 1 ✅ |
-| CanCreateProcedure | 1 ✅ |
-| CanCreateFunction | 1 ✅ |
-| CanAlterDbo | 1 ✅ |
+5. Vérifier la création des schémas, tables, contraintes,
+   clés étrangères, index, fonctions et procédures.
 
-Pour créer une table dans `dbo`, il faut `CanCreateTable = 1` et `CanAlterDbo = 1`.
+6. Identifier les éventuelles erreurs ou incompatibilités
+   avant la première exécution.
 
-## 3. Faire un véritable test de création sans conserver la table
+7. Préparer un guide simple d'exécution manuelle via SSMS,
+   avec l'ordre exact des fichiers SQL à exécuter.
 
-Une fois que tu as confirmé que tu es bien sur la base applicative **DEV**, ouvre une nouvelle fenêtre de requête et exécute le bloc complet :
+8. Préparer des scripts de validation post-déploiement
+   permettant de comparer les objets SQL Server avec
+   l'inventaire PostgreSQL existant.
 
-```sql
-BEGIN TRY
-    BEGIN TRANSACTION;
+9. Préparer des jeux de données fictives pour les premiers
+   tests d'insertion, de lecture et de mise à jour.
 
-    CREATE TABLE dbo.TEST_SQUID_MIGRATION (
-        id INT PRIMARY KEY,
-        description VARCHAR(100)
-    );
+10. Prévoir des scripts réexécutables sans perte de données,
+    dans la mesure du possible, notamment en cas de
+    redéploiement de l'infrastructure par CA-GIP.
 
-    INSERT INTO dbo.TEST_SQUID_MIGRATION
-    VALUES (1, 'Migration test');
+Important :
+- Ne pas modifier les scripts PostgreSQL existants.
+- Ne pas modifier le périmètre Diamond.
+- Ne pas utiliser de données métier réelles.
+- Ne pas inclure de credentials dans les fichiers.
+- Ne pas générer d'opérations destructives.
+- Ne pas exécuter de scripts sur la base de données.
+- Ne pas considérer les tests de création ou d'insertion
+  comme réussis tant qu'ils n'ont pas été réellement exécutés.
 
-    SELECT * FROM dbo.TEST_SQUID_MIGRATION;
-
-    ROLLBACK TRANSACTION;
-
-    PRINT 'SUCCESS: CREATE TABLE and INSERT OK';
-
-END TRY
-BEGIN CATCH
-    IF @@TRANCOUNT > 0
-        ROLLBACK TRANSACTION;
-
-    SELECT ERROR_MESSAGE() AS ErrorMessage;
-END CATCH;
-```
-
-Grâce au `ROLLBACK`, la création de la table et l'insertion sont annulées.
-
-**Ne teste pas avec une table temporaire `#test`**, car sa création dans `tempdb` ne prouverait pas que tu peux créer des tables permanentes dans la base SQUID.
-
-Commence par les étapes 1 et 2 et montre-moi les résultats. On pourra vérifier ensemble si tu as tous les droits nécessaires pour lancer tes scripts de migration Bronze, Silver et Gold.
+Commence par analyser l'existant et présente-moi ton
+diagnostic ainsi que le plan d'exécution avant toute
+modification des scripts.
