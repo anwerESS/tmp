@@ -1,135 +1,132 @@
-Attention, Antoine mentionne un repository qui contient mdbgtw, ce qui pourrait correspondre à MDB Gateway, alors que ton sujet concerne MDB CORE. Il faut donc vérifier avant de lui confirmer.
+Worked for 1m 18s
 
-Tu peux lui répondre sur Teams :
+Sur ta capture, tu es actuellement connecté avec SQUID_READ et la base sélectionnée est master.
 
-> Pas de souci, merci pour ton retour !
+Tu peux ouvrir une deuxième connexion avec SQUID_WRITE sans fermer la première.
 
-Voici le lien du job MasterDeploy mis en place récemment par l'équipe WAS pour l'upload vers Nexus :
+1. Créer une nouvelle connexion dans SSMS
 
-[Coller l'URL de ton navigateur]
+Dans l'Explorateur d'objets, à gauche de ton écran :
 
-Pour le repo Artifactory, je ne suis pas sûr. Celui que tu mentionnes me semble plutôt correspondre à MDB Gateway. De notre côté, il s'agit de MDB CORE.
+1. Clique sur Connecter en haut à gauche.
+2. Sélectionne Moteur de base de données.
+3. Renseigne les paramètres suivants. 
 
-Actuellement, sur Nexus, on utilise le repository MDB, avec les coordonnées Maven com.cacib:mdbcore.
+Paramètre	Valeur
 
-Est-ce que le repo que tu as trouvé est commun aux deux applications ?
-
-
-
-Tu peux également lui envoyer la capture Nexus de la version 0.98, pour qu'il puisse identifier plus facilement le repository correspondant.
-
-
----
-
-Merci Antoine, je vais faire la demande METIS. Tu peux juste me confirmer que c’est bien le bon formulaire ? (voir capture)
-Et petite question concernant les habilitations, si le compte SRV_MDEP1PRD est en lecture seule pour les déploiements, est-ce qu’il faudra prévoir un autre compte de service avec des droits en écriture pour la publication des artefacts WAR et ZIP sur Artifactory ?
-
----
-
-J'ai vérifié tes six captures. C'est bien le formulaire confirmé par Antoine. En revanche, il y a deux points à clarifier avec lui avant de soumettre la demande.
-
-1. Les champs du formulaire METIS
-
-Champ	Valeur à renseigner
-
-Demandé pour	Anouar CHELAYFA ✅
-Entreprise	CA Corporate and Investment Bank ✅
-Manager	Claude WITWICKI ✅
-Téléphone	Facultatif
-Liste de groupe	Laisser décochée
-Liste de surveillance	Donatien et Sahar (facultatif)
-Date souhaitée	30/12/2026
-Cluster	CIB (CACIB) — à confirmer
-Environnement	Production — à confirmer
-Application concernée	DEVOPS_ARTIFACTORY ✅
-Groupe support	Laisser le remplissage automatique si proposé
-Priorité	Mineur
-Type de demande	Demande ✅
+Type de serveur	Moteur de base de données
+Nom du serveur	Le même que pour SQUID_READ
+Authentification	Authentification SQL Server
+Identifiant	SQUID_WRITE
+Mot de passe	Celui de SQUID_WRITE dans le Vault
 
 
-Pourquoi ces choix ?
+4. Clique sur Se connecter.
 
-- Cluster — Antoine indique « Grandes Clientèles », mais cette valeur n'apparaît pas dans ta liste. CIB (CACIB) semble être le choix correspondant.
-- Environnement — Le repository sera utilisé pour plusieurs environnements. Il faut vérifier si la demande doit cibler la plateforme Artifactory de production.
-- Application concernée — On voit clairement DEVOPS_ARTIFACTORY dans ta quatrième capture.
-- Priorité — Mineur me semble adapté puisque la solution temporaire fonctionne et qu'il n'y a pas de blocage immédiat.
+Tu devrais ensuite voir les deux connexions dans l'explorateur d'objets.
 
-2. Concernant les approvers
+2. Sélectionner la bonne base de données
 
-Je ne vois aucun champ spécifique « Approver » dans tes captures. Il faudra donc probablement communiquer les UT directement dans la description de la demande, comme Antoine l'a indiqué.
+Sous la connexion SQUID_WRITE :
 
-3. Message Teams à envoyer maintenant à Antoine
+- Développe Bases de données.
+- Fais un clic droit sur la base SQUID de DEV.
+- Clique sur Nouvelle requête.
 
-> Merci Antoine, c'est clair !
+⚠️ Ne fais pas tes tests dans master, qui est une base système.
 
-Je suis en train de remplir le formulaire METIS. Je ne retrouve pas « Grandes Clientèles » dans la liste des clusters. Je suppose que ça correspond à « CIB (CACIB) » ?
+3. Vérifier ton compte et tes droits
 
-Pour l'environnement, je sélectionne Production et pour l'application DEVOPS_ARTIFACTORY ?
+Exécute cette requête avec F5. Elle ne modifie aucune donnée.
 
-Et concernant les approvers, je renseigne directement leurs UT dans la description de la demande ?
+SELECT
+    @@SERVERNAME AS ServerName,
+    DB_NAME() AS DatabaseName,
+    ORIGINAL_LOGIN() AS LoginName,
+    USER_NAME() AS DatabaseUser,
 
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'SELECT')
+        AS CanSelect,
 
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'INSERT')
+        AS CanInsert,
 
-Tu peux lui joindre les captures des listes Cluster et Environnement.
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'UPDATE')
+        AS CanUpdate,
 
-4. Description METIS mise à jour
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'DELETE')
+        AS CanDelete,
 
-En attendant sa réponse, tu peux déjà préparer le contenu.
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE TABLE')
+        AS CanCreateTable,
 
-Résumé
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE SCHEMA')
+        AS CanCreateSchema,
 
-[MDB CORE] Création d'un repository Maven JFrog Artifactory – Migration Nexus
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE VIEW')
+        AS CanCreateView,
 
-Description
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE PROCEDURE')
+        AS CanCreateProcedure,
 
-Bonjour,
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE FUNCTION')
+        AS CanCreateFunction;
 
-Dans le cadre du décommissionnement prochain de Nexus,
-nous souhaitons créer un repository Maven sur JFrog
-Artifactory pour l'application MDB CORE (LEGAL IT).
+Comment interpréter les résultats ?
 
-Ce repository permettra de stocker les livrables
-applicatifs et sera utilisé par MasterDeploy pour
-les déploiements sur les différents environnements.
+Résultat	Signification
 
-Informations techniques :
-- Application : MDB CORE
-- Périmètre : LEGAL IT
-- Repository Nexus actuel : MDB
-- Type de repository : Maven
-- Group ID : com.cacib
-- Artifact ID : mdbcore
-- Types d'artefacts : WAR et ZIP
-
-Liste des approvers pour la gestion des habilitations
-via My Access Management :
-- Anouar CHELAYFA : UT488M
-- Donatien KOUAKEY : [UT à compléter]
-
-Le compte de service MasterDeploy SRV_MDEP1PRD
-fera l'objet d'une demande d'habilitation en lecture
-seule via My Access Management après la création
-du repository.
-
-Merci de nous communiquer l'URL du repository
-une fois créé.
-
-Cordialement,
-Anouar CHELAYFA
-
-Je te conseille de valider la liste des approvers avec Claude avant de la soumettre.
+1	Permission accordée au niveau testé
+0	Permission absente au niveau testé
+NULL	Vérification impossible ou paramètre invalide
 
 
----
+Des permissions peuvent également être accordées sur certaines tables ou certains schémas uniquement. 
 
-Bonjour,
+4. Vérifier les droits sur les schémas
 
-Je me permets de revenir vers vous concernant ma demande du 9 décembre relative à la création d'un compte privilégié SO.
+Pour ta migration, cette vérification est particulièrement importante.
 
-Auriez-vous un retour sur la procédure à suivre pour obtenir cet accès ?
+SELECT
+    name AS SchemaName,
 
-J'en ai besoin pour me connecter aux serveurs UAT dans le cadre du projet Jira Core.
+    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'SELECT')
+        AS CanSelect,
 
-Merci d'avance pour votre aide.
+    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'INSERT')
+        AS CanInsert,
 
-Cordialement,
+    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'UPDATE')
+        AS CanUpdate,
+
+    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'DELETE')
+        AS CanDelete,
+
+    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'ALTER')
+        AS CanAlter
+
+FROM sys.schemas
+ORDER BY name;
+
+Pour créer une table dans un schéma existant, il faut notamment disposer de CREATE TABLE sur la base et de ALTER sur le schéma concerné. 
+
+5. Quel compte utiliser pour ta migration ?
+
+D'après votre réunion avec Donatien, vous disposez apparemment de trois comptes.
+
+Permission	SQUID_READ	SQUID_WRITE	SQUID_OWNER
+
+SELECT	✅	✅	✅
+INSERT	❌	✅	✅
+UPDATE	❌	✅	✅
+DELETE	❌	✅	✅
+CREATE TABLE	❌	❓	✅
+CREATE SCHEMA	❌	❓	✅
+ALTER TABLE	❌	❓	✅
+
+
+C'est une répartition probable selon les noms des comptes, à confirmer avec les permissions réelles.
+
+Pour ton chantier de migration PostgreSQL vers SQL Server, il est possible que tu aies besoin de SQUID_OWNER pour exécuter les scripts DDL, et de SQUID_WRITE pour alimenter les tables.
+
+Commence par exécuter les deux requêtes avec SQUID_WRITE et envoie-moi une capture des résultats. Je pourrai te dire si tes droits sont suffisants pour commencer la création des schémas Bronze, Silver et Gold.
