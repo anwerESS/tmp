@@ -1,250 +1,143 @@
-Place-toi dans le répertoire du projet qui contient le fichier `requirements.txt`.
+**Tu n'as pas besoin de créer une nouvelle base de données !** CA-GIP semble avoir déjà créé ta base de développement. Elle apparaît dans ta première capture.
 
-### 1. Créer un environnement virtuel
+## 1. Ta base existe déjà
 
-```bash
-python -m venv .venv
-```
+Voici les résultats de ta requête :
 
-Sous Linux (Pop!_OS) :
+| Base de données | HasAccess | Description |
+|---|---:|---|
+| `master` | 1 | Base système |
+| `tempdb` | 1 | Base temporaire |
+| `model` | 0 | Base système |
+| `msdb` | 1 | Base système |
+| `_ADMIN_DBA` | 0 | Administration DBA |
+| **`IS_SQUID_DEV`** | **1** | ✅ **Ta base de développement** |
 
-```bash
-python3 -m venv .venv
-```
+Tu as donc accès à `IS_SQUID_DEV` avec `SQUID_OWNER`.
 
-### 2. Activer l'environnement virtuel
-
-**Windows – PowerShell**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**Windows – CMD**
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-**Linux / macOS**
-
-```bash
-source .venv/bin/activate
-```
-
-Une fois activé, tu verras `(.venv)` au début de ton terminal.
-
-### 3. Installer les dépendances
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-### 4. Vérifier les dépendances installées
-
-```bash
-pip list
-```
-
-### 5. Désactiver l'environnement virtuel
-
-```bash
-deactivate
-```
-
-### Résumé pour ton poste Windows (PowerShell)
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-pip list
-```
-
-**Bonnes pratiques**
-
-- Ajouter `.venv/` dans le `.gitignore`.
-- Créer un environnement virtuel par projet.
-- Réactiver l'environnement à chaque ouverture d'un nouveau terminal.
-- Inutile de recréer l'environnement ou de réinstaller les dépendances à chaque lancement.
-
-- ---
-
-
----
-
----
-
----
-
-
-En regardant tes deux captures, je remarque **deux problèmes distincts : le chemin d'installation et la version de Python.**
-
-| | Ta collègue | Toi |
-|---|---|---|
-| Version Python | 3.13.13 | Apparemment 3.14 |
-| Installation | `My_IT_Applications\Python13.13` | `C:\Programmes\Python314` |
-| Gestionnaire d'environnement | `uv` | `venv` initialement |
-
-Je remarque également que ta collègue utilise **`uv`**, d'après son fichier `pyvenv.cfg`.
-
-## 1. Est-ce possible de copier Python ?
-
-Techniquement oui, mais je te déconseille de copier manuellement toute l'installation Python. Certains chemins peuvent être enregistrés dans le registre Windows ou dans les exécutables.
-
-De plus, copier Python 3.14 dans un dossier appelé `Python13.13` ne résoudra pas les incompatibilités de versions.
-
-## 2. Vérifie ton installation actuelle
-
-Dans PowerShell, en dehors de l'environnement virtuel :
-
-```powershell
-python --version
-```
-
-```powershell
-python -c "import sys; print(sys.executable)"
-```
-
-```powershell
-py -0p
-```
-
-Vérifie également si tu disposes de `uv` :
-
-```powershell
-uv --version
-```
-
-## 3. Solution que je te recommande
-
-Si ton entreprise autorise l'installation dans `My_IT_Applications`, installe directement Python 3.13.13 dans ce dossier avec l'installeur officiel ou celui fourni par ton équipe informatique.
-
-Si tu disposes déjà de l'installeur `.exe` approuvé, tu peux lancer l'installation personnalisée depuis PowerShell :
-
-```powershell
-$destination = "$env:USERPROFILE\My_IT_Applications\Python13.13"
-
-Start-Process -FilePath ".\python-3.13.13-amd64.exe" `
-    -ArgumentList "/passive InstallAllUsers=0 TargetDir=`"$destination`" Include_pip=1 PrependPath=0" `
-    -Wait
-```
-
-Puis vérifie :
-
-```powershell
-& "$env:USERPROFILE\My_IT_Applications\Python13.13\python.exe" --version
-```
-
-Tu pourras ainsi conserver Python 3.14 en parallèle.
-
-## 4. Tester l'environnement récupéré
-
-Ton fichier `pyvenv.cfg` pointe déjà vers ton propre utilisateur. Si Python est installé à cet emplacement, tu pourras tester :
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-
-python --version
-
-python -c "import sys; print(sys.executable)"
-
-python -c "import uvicorn; print(uvicorn.__version__)"
-```
-
-Cela pourrait fonctionner, même si certains exécutables de l'environnement copié restent susceptibles de référencer l'ancien poste.
-
-**À ta place, je chercherais surtout à reproduire exactement l'environnement de ta collègue, avec Python 3.13.13 et `uv`.**
-
-Attention également, l'erreur précédente indiquait un chemin introuvable. Elle ne démontre pas encore un problème de droits administrateur.
-
-
----
-
----
-
----
-
-
-Oui, tu peux télécharger et installer directement **Python 3.13.13 depuis le site officiel**, exactement la même version que ta collègue.
-
-### 1. Télécharger Python
-
-- [Page officielle Python 3.13.13](https://www.python.org/downloads/release/python-31313/)
-- [Téléchargement direct Windows 64 bits (.exe)](https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe)
-
-Il s'agit de l'installeur officiel Windows de 27,8 Mo. [Python.org](https://www.python.org/downloads/release/python-31313/?utm_source=chatgpt.com)
-
-### 2. Installation graphique personnalisée
-
-Lance l'exécutable puis :
-
-1. Clique sur **Customize installation**.
-2. Laisse `pip` coché.
-3. Clique sur **Next**.
-4. Décoche `Install for all users`.
-5. Dans **Customize install location**, indique :
+L'erreur de ta troisième capture est explicite :
 
 ```text
-C:\Users\ut488m\My_IT_Applications\Python13.13
+CREATE TABLE permission denied in database 'master'.
 ```
 
-6. Clique sur **Install**.
+Tu essaies toujours de créer une table dans `master`.
 
-### 3. Ou directement depuis PowerShell
+## 2. Comment basculer vers IS_SQUID_DEV ?
 
-Si cette installation est autorisée sur ton poste professionnel, tu peux automatiser le téléchargement et l'installation avec ce script :
+Dans ton onglet connecté avec `SQUID_OWNER`, exécute simplement :
 
-```powershell
-$url = "https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe"
+```sql
+USE [IS_SQUID_DEV];
+GO
 
-$installer = "$env:TEMP\python-3.13.13-amd64.exe"
-
-$destination = "$env:USERPROFILE\My_IT_Applications\Python13.13"
-
-Invoke-WebRequest -Uri $url -OutFile $installer -ErrorAction Stop
-
-$hash = (Get-FileHash $installer -Algorithm SHA256).Hash
-
-if ($hash -ne "3c9c81d80f91c002ced86d645422d81432c68c7d9b6b0e974768ca2e449a4d00") {
-    throw "Le fichier téléchargé est invalide."
-}
-
-Start-Process -FilePath $installer `
-    -ArgumentList "/passive InstallAllUsers=0 TargetDir=`"$destination`" Include_pip=1 Include_launcher=0 PrependPath=0" `
-    -Wait
+SELECT
+    DB_NAME() AS DatabaseName,
+    ORIGINAL_LOGIN() AS LoginName,
+    USER_NAME() AS DatabaseUser;
 ```
 
-Le script vérifie également l'intégrité du fichier avec son empreinte officielle SHA256. Les options d'installation personnalisée sont supportées par Python. [Python.org](https://www.python.org/downloads/release/python-31313/?utm_source=chatgpt.com)
+Tu dois obtenir `IS_SQUID_DEV` dans la colonne `DatabaseName`.
 
-### 4. Vérifier l'installation
+Tu peux également sélectionner cette base dans la liste déroulante en haut à gauche de SSMS, à la place de `master`.
 
-```powershell
-& "$env:USERPROFILE\My_IT_Applications\Python13.13\python.exe" --version
+## 3. Vérifier tes véritables permissions
+
+Exécute maintenant ce bloc complet :
+
+```sql
+USE [IS_SQUID_DEV];
+GO
+
+SELECT
+    DB_NAME() AS DatabaseName,
+    USER_NAME() AS DatabaseUser,
+    IS_ROLEMEMBER('db_owner') AS IsDbOwner,
+
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE TABLE')
+        AS CanCreateTable,
+
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE SCHEMA')
+        AS CanCreateSchema,
+
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE VIEW')
+        AS CanCreateView,
+
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE PROCEDURE')
+        AS CanCreateProcedure,
+
+    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE FUNCTION')
+        AS CanCreateFunction,
+
+    HAS_PERMS_BY_NAME('dbo', 'SCHEMA', 'ALTER')
+        AS CanAlterDbo;
 ```
 
-Résultat attendu :
+## 4. Vérifier si la base est vide
 
-```text
-Python 3.13.13
+### Liste des schémas
+
+```sql
+USE [IS_SQUID_DEV];
+GO
+
+SELECT name
+FROM sys.schemas
+ORDER BY name;
 ```
 
-### 5. Retester ton environnement virtuel
+### Liste des tables
 
-Depuis le dossier `SquidAPIGateway` :
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-
-python --version
-
-python -c "import sys; print(sys.executable)"
-
-python -c "import uvicorn; print(uvicorn.__version__)"
+```sql
+SELECT
+    TABLE_SCHEMA,
+    TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE'
+ORDER BY TABLE_SCHEMA, TABLE_NAME;
 ```
 
-**Bonne nouvelle :** tu as déjà modifié le `home` de ton fichier `pyvenv.cfg` avec le bon chemin cible. Une fois Python installé à cet emplacement, tu pourras tester directement l'environnement récupéré de ta collègue.
+## 5. Comment sera organisée ta future base ?
 
-Tu peux conserver ton Python 3.14 actuel en parallèle. Inutile de le désinstaller.
+Voici l'organisation envisagée pour ta migration SQUID AI.
+
+```mermaid
+flowchart TD
+    A[Instance SQL Server DEV] --> B[master]
+    A --> C[tempdb]
+    A --> D[msdb]
+    A --> E[IS_SQUID_DEV]
+    E --> F[bronze]
+    E --> G[silver]
+    E --> H[gold]
+    F --> I[assignment_list]
+    G --> J[assignment_list]
+    H --> K[assignments]
+    H --> L[permissions]
+    style E fill:#16803c,color:#fff
+    style F fill:#b87333,color:#fff
+    style G fill:#94a3b8,color:#111
+    style H fill:#eab308,color:#111
+```
+
+Tu vas donc créer les **schémas** Bronze, Silver et Gold à l'intérieur de la base `IS_SQUID_DEV` existante.
+
+Par exemple, une fois tes permissions vérifiées :
+
+```sql
+USE [IS_SQUID_DEV];
+GO
+
+CREATE SCHEMA bronze;
+GO
+
+CREATE SCHEMA silver;
+GO
+
+CREATE SCHEMA gold;
+GO
+```
+
+Ne lance pas encore ces créations avant d'avoir vérifié les schémas existants.
+
+**Commence par les étapes 2, 3 et 4 et montre-moi les résultats.** On pourra ensuite déterminer si tu es autonome pour exécuter tes scripts de migration, sans intervention du DBA.
