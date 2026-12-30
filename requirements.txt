@@ -1,61 +1,34 @@
-Worked for 1m 18s
+Maintenant que tu as ajouté `SQUID_OWNER`, fais les vérifications suivantes.
 
-Sur ta capture, tu es actuellement connecté avec SQUID_READ et la base sélectionnée est master.
+## 1. Vérifier la connexion et les bases accessibles
 
-Tu peux ouvrir une deuxième connexion avec SQUID_WRITE sans fermer la première.
+Fais un clic droit sur la connexion `SQUID_OWNER` → **Nouvelle requête**, puis exécute avec **F5** :
 
-1. Créer une nouvelle connexion dans SSMS
-
-Dans l'Explorateur d'objets, à gauche de ton écran :
-
-1. Clique sur Connecter en haut à gauche.
-2. Sélectionne Moteur de base de données.
-3. Renseigne les paramètres suivants. 
-
-Paramètre	Valeur
-
-Type de serveur	Moteur de base de données
-Nom du serveur	Le même que pour SQUID_READ
-Authentification	Authentification SQL Server
-Identifiant	SQUID_WRITE
-Mot de passe	Celui de SQUID_WRITE dans le Vault
-
-
-4. Clique sur Se connecter.
-
-Tu devrais ensuite voir les deux connexions dans l'explorateur d'objets.
-
-2. Sélectionner la bonne base de données
-
-Sous la connexion SQUID_WRITE :
-
-- Développe Bases de données.
-- Fais un clic droit sur la base SQUID de DEV.
-- Clique sur Nouvelle requête.
-
-⚠️ Ne fais pas tes tests dans master, qui est une base système.
-
-3. Vérifier ton compte et tes droits
-
-Exécute cette requête avec F5. Elle ne modifie aucune donnée.
+```sql
+SELECT
+    ORIGINAL_LOGIN() AS LoginName,
+    DB_NAME() AS CurrentDatabase,
+    USER_NAME() AS DatabaseUser;
 
 SELECT
-    @@SERVERNAME AS ServerName,
+    name,
+    HAS_DBACCESS(name) AS HasAccess
+FROM sys.databases;
+```
+
+Sélectionne ensuite la base applicative SQUID DEV dans la liste déroulante en haut à gauche, à la place de `master`.
+
+## 2. Vérifier les droits de création
+
+Exécute cette requête :
+
+```sql
+SELECT
     DB_NAME() AS DatabaseName,
     ORIGINAL_LOGIN() AS LoginName,
     USER_NAME() AS DatabaseUser,
 
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'SELECT')
-        AS CanSelect,
-
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'INSERT')
-        AS CanInsert,
-
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'UPDATE')
-        AS CanUpdate,
-
-    HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'DELETE')
-        AS CanDelete,
+    IS_ROLEMEMBER('db_owner') AS IsDbOwner,
 
     HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE TABLE')
         AS CanCreateTable,
@@ -70,63 +43,61 @@ SELECT
         AS CanCreateProcedure,
 
     HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE FUNCTION')
-        AS CanCreateFunction;
+        AS CanCreateFunction,
 
-Comment interpréter les résultats ?
+    HAS_PERMS_BY_NAME('dbo', 'SCHEMA', 'ALTER')
+        AS CanAlterDbo;
+```
 
-Résultat	Signification
+### Résultat attendu
 
-1	Permission accordée au niveau testé
-0	Permission absente au niveau testé
-NULL	Vérification impossible ou paramètre invalide
+| Colonne | Résultat souhaité |
+|---|---|
+| LoginName | SQUID_OWNER |
+| DatabaseName | Ta base SQUID DEV |
+| IsDbOwner | 1 (facultatif) |
+| CanCreateTable | 1 ✅ |
+| CanCreateSchema | 1 ✅ |
+| CanCreateView | 1 ✅ |
+| CanCreateProcedure | 1 ✅ |
+| CanCreateFunction | 1 ✅ |
+| CanAlterDbo | 1 ✅ |
 
+Pour créer une table dans `dbo`, il faut `CanCreateTable = 1` et `CanAlterDbo = 1`.
 
-Des permissions peuvent également être accordées sur certaines tables ou certains schémas uniquement. 
+## 3. Faire un véritable test de création sans conserver la table
 
-4. Vérifier les droits sur les schémas
+Une fois que tu as confirmé que tu es bien sur la base applicative **DEV**, ouvre une nouvelle fenêtre de requête et exécute le bloc complet :
 
-Pour ta migration, cette vérification est particulièrement importante.
+```sql
+BEGIN TRY
+    BEGIN TRANSACTION;
 
-SELECT
-    name AS SchemaName,
+    CREATE TABLE dbo.TEST_SQUID_MIGRATION (
+        id INT PRIMARY KEY,
+        description VARCHAR(100)
+    );
 
-    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'SELECT')
-        AS CanSelect,
+    INSERT INTO dbo.TEST_SQUID_MIGRATION
+    VALUES (1, 'Migration test');
 
-    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'INSERT')
-        AS CanInsert,
+    SELECT * FROM dbo.TEST_SQUID_MIGRATION;
 
-    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'UPDATE')
-        AS CanUpdate,
+    ROLLBACK TRANSACTION;
 
-    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'DELETE')
-        AS CanDelete,
+    PRINT 'SUCCESS: CREATE TABLE and INSERT OK';
 
-    HAS_PERMS_BY_NAME(name, 'SCHEMA', 'ALTER')
-        AS CanAlter
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
 
-FROM sys.schemas
-ORDER BY name;
+    SELECT ERROR_MESSAGE() AS ErrorMessage;
+END CATCH;
+```
 
-Pour créer une table dans un schéma existant, il faut notamment disposer de CREATE TABLE sur la base et de ALTER sur le schéma concerné. 
+Grâce au `ROLLBACK`, la création de la table et l'insertion sont annulées.
 
-5. Quel compte utiliser pour ta migration ?
+**Ne teste pas avec une table temporaire `#test`**, car sa création dans `tempdb` ne prouverait pas que tu peux créer des tables permanentes dans la base SQUID.
 
-D'après votre réunion avec Donatien, vous disposez apparemment de trois comptes.
-
-Permission	SQUID_READ	SQUID_WRITE	SQUID_OWNER
-
-SELECT	✅	✅	✅
-INSERT	❌	✅	✅
-UPDATE	❌	✅	✅
-DELETE	❌	✅	✅
-CREATE TABLE	❌	❓	✅
-CREATE SCHEMA	❌	❓	✅
-ALTER TABLE	❌	❓	✅
-
-
-C'est une répartition probable selon les noms des comptes, à confirmer avec les permissions réelles.
-
-Pour ton chantier de migration PostgreSQL vers SQL Server, il est possible que tu aies besoin de SQUID_OWNER pour exécuter les scripts DDL, et de SQUID_WRITE pour alimenter les tables.
-
-Commence par exécuter les deux requêtes avec SQUID_WRITE et envoie-moi une capture des résultats. Je pourrai te dire si tes droits sont suffisants pour commencer la création des schémas Bronze, Silver et Gold.
+Commence par les étapes 1 et 2 et montre-moi les résultats. On pourra vérifier ensemble si tu as tous les droits nécessaires pour lancer tes scripts de migration Bronze, Silver et Gold.
