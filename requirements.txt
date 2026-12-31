@@ -93,3 +93,13 @@ Important :
 Commence par analyser l'existant et présente-moi ton
 diagnostic ainsi que le plan d'exécution avant toute
 modification des scripts.
+
+---
+
+Please create my privileged _SO account to access the Jira Core UAT Windows server via RDP.
+
+This access is required for technical administration, server configuration checks, and preparation of the Jira Core migration from version 8.20.7 to 9.12.4.
+
+Target server: WQVPAAP0000LZZ5.
+
+Please confirm the required AD security groups for this server access.
